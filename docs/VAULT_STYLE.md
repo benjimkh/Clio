@@ -198,5 +198,5 @@ Not configured for this vault — internal Filmnet engineering docs. Steph’s [
 
 - [OBSIDIAN.md](OBSIDIAN.md) — init, plugins, sync-docs
 - [OBSIDIAN_ALIGNMENT.md](OBSIDIAN_ALIGNMENT.md) — Obsidian Help checklist
-- [../../Forge/docs/CLIO.md](../../Forge/docs/CLIO.md) — tier-2 `vault:` writes
+- [../docs/architecture/CLIO_PIPELINE.md](../docs/architecture/CLIO_PIPELINE.md) — tier-2 `vault:` writes
 - [Steph Ango — How I use Obsidian](https://stephango.com/vault)

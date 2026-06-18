@@ -1,0 +1,55 @@
+# Per-agent Hermes toolsets after ./run.sh hermes-slim
+# Docs: docs/HERMES.md · docs/architecture/HERMES_SKILLS_TOOLS.md
+#
+# Only listed tools are enabled; all other built-in toolsets are disabled.
+# Skills: bundled portal skills removed; only forge/<slug>/ synced skills remain.
+
+profiles:
+  athena:
+    description: Filmnet ops — Qwen 9B slim, dashboard Approvals
+    enable: [skills, memory, terminal]
+
+  metis:
+    description: BI command center — slim + optional tier-2 cron
+    enable: [skills, memory, terminal, cronjob]
+    gateway_extra: [messaging]
+
+  artemis:
+    description: Job hunt — slim + tier-2 cron (scan stays Python)
+    enable: [skills, memory, terminal, cronjob]
+    gateway_extra: [messaging]
+
+  anna:
+    description: PA — enable gateway extras when migrated
+    enable: [skills, memory, terminal, cronjob, messaging]
+
+  default:
+    description: New agents (template)
+    enable: [skills, memory, terminal]
+
+  clio:
+    description: Vault holder — slim tools, Clio skills only
+    enable: [skills, memory, terminal]
+
+# Never enable on ops agents (context + token burn)
+disabled_always:
+  - web
+  - browser
+  - file
+  - code_execution
+  - vision
+  - video
+  - video_gen
+  - image_gen
+  - x_search
+  - moa
+  - tts
+  - todo
+  - session_search
+  - clarify
+  - delegation
+  - context_engine
+  - homeassistant
+  - spotify
+  - yuanbao
+  - computer_use

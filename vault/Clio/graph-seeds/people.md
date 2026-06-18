@@ -1,7 +1,7 @@
 ---
 clio_mirror: false
 clio_graph_seed: true
-synced_at: 2026-06-18T10:36:42+00:00
+synced_at: 2026-06-18T11:15:00+00:00
 ---
 
 # Clio people graph seeds

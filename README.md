@@ -1,8 +1,8 @@
 # Clio — Filmnet docs → Obsidian + graphify
 
-**Clio** mirrors repo documentation into a **local Obsidian vault**, then builds a **graphify** knowledge graph for queries. Tier-1 sync uses **0 LLM tokens**.
+**Clio** mirrors repo documentation into a **local Obsidian vault**, then builds a **graphify** knowledge graph for queries. Tier-1 sync uses **0 LLM tokens**. **Standalone repo** — no sibling Forge checkout required (`modules/` vendored in-tree).
 
-**Hermes profile `clio`** · Dashboard **http://127.0.0.1:8799** · Docs: [docs/README.md](docs/README.md) · Architecture: [../Forge/docs/CLIO.md](../Forge/docs/CLIO.md)
+**Hermes profile `clio`** · Dashboard **http://127.0.0.1:8799** · Docs: [docs/README.md](docs/README.md) · Architecture: [docs/architecture/CLIO_PIPELINE.md](docs/architecture/CLIO_PIPELINE.md)
 
 ## Quick start
 
@@ -42,6 +42,7 @@ Mac app: `./run.sh build-mac-app` → `/Applications/Clio.app` (sync + vault + d
 | `src/integrations/doc_sync.py` | Tier-1 sync (0 LLM) |
 | `src/integrations/graphify_bridge.py` | graphify update + budget query |
 | `src/dashboard/` | Web UI |
+| `modules/` | Vendored greeter, hermes-bridge, graphify-bridge, kanban, agent-db, iris-dispatch |
 
 See [docs/README.md](docs/README.md) · [docs/OBSIDIAN.md](docs/OBSIDIAN.md) · Help map: [docs/OBSIDIAN_ALIGNMENT.md](docs/OBSIDIAN_ALIGNMENT.md) · keyword links: [docs/KEYWORDS.md](docs/KEYWORDS.md).
 

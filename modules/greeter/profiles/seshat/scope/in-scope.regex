@@ -1,0 +1,6 @@
+\b(
+  help|status|inbox|receipt|receipts|expense|expenses|invoice|invoices|
+  vat|afa|tax|deadline|deadlines|nav|huf|forint|books|ledger|
+  scan|parse|ocr|farsi|persian|فارسی|
+  kanban|approve|approval
+)\b

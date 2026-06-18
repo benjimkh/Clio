@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: forge-agent-db
+Version: 0.1.0
+Summary: Per-agent SQLite — domain glossary + memory (0 LLM tier-1)
+Requires-Python: >=3.11

@@ -1,0 +1,13 @@
+\b(jira|sentry|athena|hermes|filmnet|scratnet)\b
+| \bfs-\d+\b
+| \b(kmp|legacy)\b
+| \b(ticket|tickets|sub-?task|backlog|sprint|epic)\b
+| \b(crash|crashes|bug|bugs|issue|issues|error|errors)\b
+| \b(approval|approvals|digest|sync|stale|hygiene)\b
+| \b(assignee|label|labels|status|transition|priority)\b
+| \b(business\s+benefits|finglish)\b
+| \b(git|commit|commits|branch|repo)\b
+| \b(queue\s+draft|triage|regression|unresolved)\b
+| \b(diagnostic|diagnostics|indra|playback\s+report|user\s+report)\b
+| \b(player|home|auth|android|ios|tablet)\b.*\b(bug|crash|fix|task|ticket)\b
+| \b(fix|prioriti[sz]e|triage|ship|blocker|overdue)\b

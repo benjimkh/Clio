@@ -261,7 +261,7 @@ Header chips: **Vault PRDs** · **Pending Approvals** · **Stale scans** (&gt;30
 - Clio **never codes** Filmnet product (playbook hard rule).
 - Clio **never POSTs Jira** — Athena after Approvals only.
 - Tier-1 cron jobs remain **0 LLM**.
-- No duplicate Forge architecture prose — link `../Forge/docs/CLIO.md` · `BARRICADES.md`.
+- No duplicate architecture prose — link `docs/architecture/CLIO_PIPELINE.md` · `BARRICADES.md`.
 
 ---
 

@@ -1,0 +1,146 @@
+# Clio architecture barricades — consumed by scripts/check_agent_architecture.py
+# Docs: docs/BARRICADES.md · docs/ARCHITECTURE.md
+
+version: 1
+
+agents_md_required_phrases:
+  - inner pipeline
+  - One Hermes profile
+
+agents_md_any_phrases:
+  - one hermes profile
+  - inner pipeline
+  - ARCHITECTURE.md
+
+agents_md_slim_phrases:
+  - hermes-slim
+  - Clio skills
+
+hermes_md_any_phrases:
+  - HERMES_SKILLS_TOOLS
+  - hermes-slim
+
+required_files:
+  - AGENTS.md
+  - README.md
+  - docs/HERMES.md
+  - requirements.txt
+  - run.sh
+  - knowledge/greeter/soul.md
+  - knowledge/orchestrator/soul.md
+  - knowledge/orchestrator/docs/routing.md
+  - knowledge/{slug}/docs/agents.md
+  - knowledge/{slug}/docs/scope.md
+  - knowledge/{slug}/docs/rules.md
+  - src/integrations/hermes_chat.py
+  - src/integrations/chat_routing.py
+  - src/integrations/chat_scope.py
+  - src/integrations/greeter_runtime.py
+  - src/agents/orchestrator.py
+  - .cursor/rules/{slug}.mdc
+
+required_requirements_substrings:
+  - modules/greeter
+  - modules/hermes-bridge
+
+greeter_profile_glob: modules/greeter/profiles/{slug}/profile.yaml
+
+cursor_rule_phrases:
+  - ARCHITECTURE.md
+  - inner pipeline
+  - DASHBOARD_UI.md
+
+agents_table_phrases:
+  - L1
+  - L2
+
+forbidden_grep:
+  - path_glob: "src/jobs/**"
+    pattern: "run_lmstudio|run_claude|run_hermes_chat"
+    message: "Tier-1 jobs must not call LLM (B7)"
+  - path_glob: "scripts/sync*.py"
+    pattern: "run_lmstudio|run_claude"
+    message: "Tier-1 sync scripts must not call LLM (B7)"
+  - path_glob: "AGENTS.md"
+    pattern: "one hermes profile per (greeter|jira|worker)"
+    message: "Do not document workers as separate Hermes products (B1)"
+
+production_warnings:
+  - path: src/dashboard/app.py
+    message: "Missing dashboard — re-run new-agent template or add src/dashboard/app.py"
+
+production_required_if_registry:
+  jira: src/integrations/approvals.py
+  reference_dashboard: src/dashboard/app.py
+
+scaffold_optional:
+  - src/dashboard/app.py
+  - src/integrations/approvals.py
+
+# B12 — Dashboard UI spec (docs/DASHBOARD_UI.md). Runs when src/dashboard/static/index.html exists.
+dashboard_ui:
+  index_html:
+    - id="pulse-deck"
+    - id="overview-cards"
+    - id="overview-errors"
+    - id="panel-agents"
+    - id="agents-radar"
+    - id="agents-grid"
+    - id="token-usage"
+    - id="status-pill"
+    - id="chat-log"
+  index_html_any:
+    - data-tab="agents"
+    - data-tab="chat"
+  app_js:
+    - drawAgentsRadar
+    - renderAgents
+    - /api/bootstrap
+  app_js_any:
+    - renderIntegrationsHub
+    - deck-pulse
+  app_js_chat_any:
+    - msg-meta
+    - agent-badge
+  app_py_any:
+    - get_agents_status
+    - /api/agents
+  app_py:
+    - /api/bootstrap
+  required_file:
+    - src/integrations/agent_status.py
+  forbidden_overview:
+    - stat-grid
+
+# B12b — Kanban live sync (when dashboard has data-tab="kanban")
+dashboard_ui_kanban:
+  trigger: 'data-tab="kanban"'
+  app_js:
+    - refreshKanban
+    - applyKanbanData
+    - kanbanFingerprint
+    - setInterval(() => refreshKanban
+    - visibilitychange
+  app_py:
+    - '"kanban":'
+
+# B13 — Pipeline-only internal kanban (reference_dashboard agents + Iris)
+pipeline_kanban:
+  registry_any_key: reference_dashboard
+  registry_any_key_alt: fleet_control
+  required_files:
+    - src/integrations/hermes_kanban.py
+    - src/integrations/kanban_ops.py
+    - src/integrations/kanban_chat.py
+  required_requirements_substrings:
+    - kanban-pipeline
+  kanban_chat_required:
+    - pipeline-only
+  kanban_chat_forbidden:
+    - "create_task(title"
+  app_py_forbidden:
+    - def api_kanban_create
+    - '@app.post("/api/kanban")'
+  index_html_forbidden_when_kanban:
+    - btn-kanban-create
+    - kanban-create-title

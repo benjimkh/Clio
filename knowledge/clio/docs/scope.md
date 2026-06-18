@@ -16,7 +16,7 @@
 - Pipeline kanban (sync/graphify errors — not user todos)
 - Iris fleet dispatch execution on Clio board
 
-See [Forge CLIO](../../../Forge/docs/CLIO.md) · [OBSIDIAN.md](../../../docs/OBSIDIAN.md)
+See [Clio pipeline](../../docs/architecture/CLIO_PIPELINE.md) · [OBSIDIAN.md](../../../docs/OBSIDIAN.md)
 
 ## Out of scope
 

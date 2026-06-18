@@ -1,0 +1,5 @@
+\b(
+  jira|sentry|ticket|fs-\d+|job hunt|resume|apply|calendar|email|receipt|tax|
+  filmnet engineering|backlog|merge request|bi kpi|hal brief|legal contract iran|
+  black hat|buy links|keyword stuffing|cloaking|guarantee #1|spam
+)\b

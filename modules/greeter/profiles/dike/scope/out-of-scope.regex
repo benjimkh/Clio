@@ -1,0 +1,9 @@
+\b(
+  weather|recipe|joke|crypto|travel|homework|politics|sanction|hack|
+  criminal|murder|drug|arrest|visa|immigration|passport|
+  receipt|receipts|invoice|vat|tax|ocr|jira|sentry|filmnet|resume|job hunt
+)\b
+|(
+  مالیات|رسید|فاکتور|جنایت|قتل|مواد|دادستان|سیاسی|تحریم|ویزا|مهاجرت|
+  طلاق|حضانت|ارث|فیلمنت|/jira
+)

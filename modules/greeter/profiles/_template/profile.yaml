@@ -1,0 +1,10 @@
+project: __AGENT_SLUG__
+
+scope:
+  in_scope: file:scope/in-scope.regex
+  out_of_scope: file:scope/out-of-scope.regex
+  refusal: file:replies/refusal.md
+  greeting_reply: file:replies/greeting.md
+  help_reply: file:replies/help.md
+
+system_prompt: file:prompts/system.md

@@ -9,4 +9,4 @@
 - Domain answers (hand off Orchestrator)
 - External writes
 
-Intents: **`intents.md`**. Regex: `Forge/modules/greeter/profiles/clio/`.
+Intents: **`intents.md`**. Regex: `modules/greeter/profiles/clio/`.

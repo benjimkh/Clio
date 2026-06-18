@@ -1,6 +1,6 @@
 # Clio — agent rules
 
-**One Hermes profile `clio`** (product shell) + inner pipeline. Inner agents are **not** listed in `hermes profile list`. Docs: [docs/README.md](docs/README.md) · Architecture: [../Forge/docs/ARCHITECTURE.md](../Forge/docs/ARCHITECTURE.md) · Pipeline: [../Forge/docs/CLIO.md](../Forge/docs/CLIO.md).
+**One Hermes profile `clio`** (product shell) + inner pipeline. Inner agents are **not** listed in `hermes profile list`. Docs: [docs/README.md](docs/README.md) · Architecture: [docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md) · Pipeline: [docs/architecture/CLIO_PIPELINE.md](docs/architecture/CLIO_PIPELINE.md).
 
 **Hermes** = primary runtime (CLI, gateway, memory). **Dashboard** = tabs, tier-1 cron, Approvals.
 
@@ -8,11 +8,11 @@
 
 | Agent | Source |
 |-------|--------|
-| Greeter | `Forge/modules/greeter` · `profiles/clio/` |
+| Greeter | `modules/greeter` · `modules/greeter/profiles/clio/` |
 | Orchestrator | `orchestrator.py` · `knowledge/orchestrator/` |
-| Hermes bridge | `Forge/modules/hermes-bridge` · `hermes_chat.py` |
+| Hermes bridge | `modules/hermes-bridge` · `hermes_chat.py` |
 
-Add domain workers as Forge modules + `src/agents/*.py` when needed.
+Add domain workers as `modules/*` + `src/agents/*.py` when needed.
 
 ## Skills
 
@@ -35,9 +35,9 @@ Slash-only — see `skills/README.md`. After edits: `./scripts/sync-skills.sh`
 | Profile | `clio` → `~/.hermes/profiles/clio/` |
 | Modules | `greeter`, `hermes-bridge` in `requirements.txt` |
 | Sync | `./run.sh hermes-sync` (re-applies slim) |
-| Slim | `./run.sh hermes-slim` — forge skills only; tools: skills · memory · terminal |
+| Slim | `./run.sh hermes-slim` — Clio skills only; tools: skills · memory · terminal |
 
-Portal bundled skills **disabled**. [../Forge/docs/HERMES_SKILLS_TOOLS.md](../Forge/docs/HERMES_SKILLS_TOOLS.md)
+Portal bundled skills **disabled**. [docs/architecture/HERMES_SKILLS_TOOLS.md](docs/architecture/HERMES_SKILLS_TOOLS.md)
 
 See [docs/HERMES.md](docs/HERMES.md) · [docs/KEYWORDS.md](docs/KEYWORDS.md) (link rules) · Agent table: `knowledge/clio/docs/agents.md`
 

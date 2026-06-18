@@ -2,7 +2,7 @@
 
 Clio’s [vault](../vault/README.md) follows [How I use Obsidian — Steph Ango](https://stephango.com/vault): YAML **properties**, **wikilinks** (first mention), **templates**, minimal folders, and safe `.obsidian/` layout.
 
-Style guide: [VAULT_STYLE.md](VAULT_STYLE.md) · doc hub: [README.md](README.md) · keyword links: [KEYWORDS.md](KEYWORDS.md) · Help alignment: [OBSIDIAN_ALIGNMENT.md](OBSIDIAN_ALIGNMENT.md) · pipeline: [../../Forge/docs/CLIO.md](../../Forge/docs/CLIO.md).
+Style guide: [VAULT_STYLE.md](VAULT_STYLE.md) · doc hub: [README.md](README.md) · keyword links: [KEYWORDS.md](KEYWORDS.md) · Help alignment: [OBSIDIAN_ALIGNMENT.md](OBSIDIAN_ALIGNMENT.md) · pipeline: [../docs/architecture/CLIO_PIPELINE.md](../docs/architecture/CLIO_PIPELINE.md).
 
 ## Quick start (Obsidian Help → Clio)
 
@@ -156,7 +156,7 @@ vault: My title team=Mobile topic=player template=mirror
 Your raw markdown here…
 ```
 
-Uses `vault/Templates/` + YAML properties (`clio_mirror: false`). See [../../Forge/docs/CLIO.md](../../Forge/docs/CLIO.md).
+Uses `vault/Templates/` + YAML properties (`clio_mirror: false`). See [../docs/architecture/CLIO_PIPELINE.md](../docs/architecture/CLIO_PIPELINE.md).
 
 ## Maintenance
 
@@ -173,5 +173,5 @@ Uses `vault/Templates/` + YAML properties (`clio_mirror: false`). See [../../For
 - [KEYWORDS.md](KEYWORDS.md) — link rules for sync-docs, graphify, tier-1, …
 - [OBSIDIAN_ALIGNMENT.md](OBSIDIAN_ALIGNMENT.md) — checklist vs Obsidian Help
 - [HERMES.md](HERMES.md) — profile `clio`, Hermes vs dashboard
-- [../../Forge/docs/CLIO.md](../../Forge/docs/CLIO.md) — pipeline, teams, kanban
+- [../docs/architecture/CLIO_PIPELINE.md](../docs/architecture/CLIO_PIPELINE.md) — pipeline, teams, kanban
 - `config/vault_map.yaml` — repo → team mapping

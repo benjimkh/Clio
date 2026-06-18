@@ -12,7 +12,7 @@ fi
 echo "Vault: $VAULT"
 
 if [[ -d "$ROOT/.venv" ]]; then source "$ROOT/.venv/bin/activate"; fi
-export PYTHONPATH="${PYTHONPATH:-}:$ROOT:$ROOT/../Forge/modules/greeter:$ROOT/../Forge/modules/hermes-bridge"
+export PYTHONPATH="${PYTHONPATH:-}:$ROOT:$ROOT/modules/greeter:$ROOT/modules/hermes-bridge"
 python -c "from src.integrations.obsidian_bootstrap import bootstrap_obsidian_vault; bootstrap_obsidian_vault()" 2>/dev/null || true
 
 if [[ "$(uname -s)" == "Darwin" ]]; then

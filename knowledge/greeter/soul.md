@@ -17,8 +17,8 @@ See **`docs/rules.md`**.
 ## References
 
 - `../../skills/clio-greeter/SKILL.md`
-- `../../../Forge/modules/greeter/profiles/clio/`
+- `../../../modules/greeter/profiles/clio/`
 
 ## Changelog
 
-- YYYY-MM-DD | benji | Forge scaffold
+- YYYY-MM-DD | benji | Clio scaffold

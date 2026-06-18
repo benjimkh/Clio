@@ -1,0 +1,11 @@
+\b(
+  help|status|deadline|deadlines|contract|contracts|lease|rental|nda|clause|clauses|
+  review|summarize|summary|draft|legal|law|labor|employment|commercial|civil|
+  court|filing|renewal|payment due|obligations|liability|indemnity|terminate|
+  kanban|approve|approval|document|documents
+)\b
+|(
+  حقوق|قانون|قرارداد|اجاره|وکیل|دادگاه|شکایت|مهلت|موعد|بند|ماده|خلاصه|
+  بررسی|تحلیل|سند|اسناد|کار|تجاری|مدنی|فسخ|ضمان|مسئولیت|تمدید|پرداخت|
+  سلام|راهنما|کمک
+)

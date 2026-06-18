@@ -26,8 +26,8 @@ See **`docs/rules.md`**.
 
 - `../greeter/soul.md` · `../../skills/README.md`
 - `../../docs/HERMES.md` · `../../docs/SOUL_GOVERNANCE.md`
-- `../../../Forge/modules/greeter/profiles/clio/`
+- `../../../modules/greeter/profiles/clio/`
 
 ## Changelog
 
-- 2026-06-11 | benji | Aligned with Forge CLIO.md + barricades
+- 2026-06-11 | benji | Aligned with CLIO pipeline.md + barricades

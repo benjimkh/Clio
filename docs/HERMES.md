@@ -4,11 +4,11 @@
 
 Doc hub: [README.md](README.md) · keywords: [KEYWORDS.md](KEYWORDS.md) · agent rules: [../AGENTS.md](../AGENTS.md) · vault: [OBSIDIAN.md](OBSIDIAN.md).
 
-- Architecture: [../../Forge/docs/ARCHITECTURE.md](../../Forge/docs/ARCHITECTURE.md)
-- Clio pipeline: [../../Forge/docs/CLIO.md](../../Forge/docs/CLIO.md)
-- Diagrams: [../../Forge/docs/ARCHITECTURE_DIAGRAMS.md](../../Forge/docs/ARCHITECTURE_DIAGRAMS.md)
-- Barricades: [../../Forge/docs/BARRICADES.md](../../Forge/docs/BARRICADES.md)
-- Dashboard UI: [../../Forge/docs/DASHBOARD_UI.md](../../Forge/docs/DASHBOARD_UI.md)
+- Architecture: [../docs/architecture/ARCHITECTURE.md](../docs/architecture/ARCHITECTURE.md)
+- Clio pipeline: [../docs/architecture/CLIO_PIPELINE.md](../docs/architecture/CLIO_PIPELINE.md)
+- Diagrams: [../docs/architecture/ARCHITECTURE_DIAGRAMS.md](../docs/architecture/ARCHITECTURE_DIAGRAMS.md)
+- Barricades: [../docs/architecture/BARRICADES.md](../docs/architecture/BARRICADES.md)
+- Dashboard UI: [../docs/architecture/DASHBOARD_UI.md](../docs/architecture/DASHBOARD_UI.md)
 
 ## Setup
 
@@ -32,15 +32,15 @@ clio setup --portal
 
 ## Modules (required)
 
-- `../Forge/modules/greeter` — scope + intent
-- `../Forge/modules/hermes-bridge` — dashboard ↔ `hermes chat -q`
+- `../modules/greeter` — scope + intent
+- `../modules/hermes-bridge` — dashboard ↔ `hermes chat -q`
 
-Profile YAML: `../Forge/modules/greeter/profiles/clio/`
+Profile YAML: `../modules/greeter/profiles/clio/`
 
-Slim: [../../Forge/docs/HERMES_SKILLS_TOOLS.md](../../Forge/docs/HERMES_SKILLS_TOOLS.md) · `./run.sh hermes-slim` after portal setup
+Slim: [../docs/architecture/HERMES_SKILLS_TOOLS.md](../docs/architecture/HERMES_SKILLS_TOOLS.md) · `./run.sh hermes-slim` after portal setup
 
 ## See also
 
 - [SOUL_GOVERNANCE.md](SOUL_GOVERNANCE.md) — soul/skill limits
 - [OBSIDIAN.md](OBSIDIAN.md) — vault and sync-docs
-- [../../Forge/docs/CLIO.md](../../Forge/docs/CLIO.md) — tier-1 sync, graphify, kanban
+- [../docs/architecture/CLIO_PIPELINE.md](../docs/architecture/CLIO_PIPELINE.md) — tier-1 sync, graphify, kanban

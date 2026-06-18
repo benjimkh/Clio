@@ -1,0 +1,7 @@
+\b(brief|briefing|morning|day ahead|today plan|calendar|schedule|meeting|agenda|conflict|slot|
+email|inbox|gmail|reply|thread|task|todo|reminder|follow.?up|priority|daily.?plan|daily.?review|
+notes|minutes|action items|meeting notes|travel|flight|hotel|itinerary|trip|
+research|lookup|prep for|background on|call|phone|voice|
+draft|polish|rewrite|tone|wording|message|telegram|whatsapp|chat id|message contacts|
+filmnet|fanni|vod|neptune|anna|jira|help|plan)\b
+| خلاصه\s*روز|صبح|تقویم|جلسه|وقت|ایمیل|صندوق|کار|یادآور|یادداشت|سفر|تحقیق|تماس|تلفن|زنگ|فیلمنت|سلام

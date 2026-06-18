@@ -1,3 +1,3 @@
 # Clio
 
-Read `AGENTS.md`. Built with [Forge](../Forge/docs/NEW_AGENT_CHECKLIST.md).
+Read `AGENTS.md`. Standalone repo — see [docs/architecture/NEW_AGENT_CHECKLIST.md](docs/architecture/NEW_AGENT_CHECKLIST.md).

@@ -1,0 +1,6 @@
+\b(metis|bi|kpi|kpis|hal|ceo|dashboard|metabase|analytics)\b
+| \b(اشتراک|خرید|تماشا|کاربران\s+فعال|سینما)\b
+| \b(subscription|subscriptions|active\s+users|watchstat|scrat|neptune)\b
+| \b(parity|validation|brief|digest|sync|trend|wo+w)\b
+| \b(revenue|churn|traffic|warehouse)\b
+| \b(why|chera|چرا|چطور\s+بودیم)\b

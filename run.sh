@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 if [[ -d .venv ]]; then source .venv/bin/activate; fi
-export PYTHONPATH="${PYTHONPATH:-}:$(pwd):$(pwd)/../Forge/modules/greeter:$(pwd)/../Forge/modules/hermes-bridge"
+export PYTHONPATH="${PYTHONPATH:-}:$(pwd):$(pwd)/modules/greeter:$(pwd)/modules/hermes-bridge"
 
 cmd="${1:-help}"
 shift || true
@@ -20,7 +20,7 @@ case "$cmd" in
   build-mac-app)   bash scripts/build_mac_app.sh ;;
   hermes-install)  bash scripts/hermes-install.sh ;;
   hermes-slim)     bash scripts/hermes-slim.sh ;;
-  hermes-efficiency) bash ../Forge/scripts/check-hermes-efficiency.sh clio ;;
+  hermes-efficiency) bash scripts/hermes/check-hermes-efficiency.sh clio ;;
   greeter-install) bash scripts/greeter-install.sh ;;
   module-sync)     bash scripts/module-sync.sh ;;
   hermes-sync)     bash scripts/hermes-sync.sh; bash scripts/module-sync.sh ;;

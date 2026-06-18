@@ -1,11 +1,11 @@
 # Clio — agent table
 
-**One Hermes profile `clio`**. Canonical: [Forge ARCHITECTURE](../../../Forge/docs/ARCHITECTURE.md) · Pipeline: [Forge CLIO](../../../Forge/docs/CLIO.md)
+**One Hermes profile `clio`**. Canonical: [ARCHITECTURE](../../docs/architecture/ARCHITECTURE.md) · Pipeline: [CLIO_PIPELINE](../../docs/architecture/CLIO_PIPELINE.md)
 
 | Layer | Agent | Source |
 |-------|-------|--------|
 | L1 Product | Hermes `clio` | `~/.hermes/profiles/clio/` |
-| L2 Control | Greeter | `Forge/modules/greeter` · `profiles/clio/` |
+| L2 Control | Greeter | `modules/greeter` · `modules/greeter/profiles/clio/` |
 | L2 Control | Orchestrator | `src/agents/orchestrator.py` · `knowledge/orchestrator/` |
 | L3 Worker | Hermes bridge | `forge_hermes_bridge` · `hermes_chat.py` |
 | L3 Worker | Doc sync | `doc_sync.py` · tier-1 mirror + graphify |

@@ -1,0 +1,4 @@
+\b(
+  jira|sentry|filmnet|fs-\d+|job\s+hunt|resume|github|pull\s+request|
+  graphify|obsidian\s+vault|ceo\s+brief|kpi|hal\s+
+)\b

@@ -3,5 +3,5 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 if [[ -d .venv ]]; then source .venv/bin/activate; fi
-export PYTHONPATH="${PYTHONPATH:-}:$ROOT:$ROOT/../Forge/modules/greeter:$ROOT/../Forge/modules/hermes-bridge"
+export PYTHONPATH="${PYTHONPATH:-}:$ROOT:$ROOT/modules/greeter:$ROOT/modules/hermes-bridge"
 exec python scripts/competitor_scan.py "$@"

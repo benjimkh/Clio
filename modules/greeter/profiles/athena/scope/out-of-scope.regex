@@ -1,0 +1,13 @@
+\b(weather|forecast|temperature|rain|snow|humidity|hava)\b
+| \b(chetore|chetour|che\s+tore)\b
+| \b(my\s+name|your\s+name|who\s+am\s+i|what('s|s)\s+my\s+name|whats\s+my\s+name)\b
+| \b(tell\s+me\s+about|u\s+tell\s+me|you\s+tell\s+me)\b
+| \b(recipe|cooking|restaurant|food\s+recommend)\b
+| \b(politics|election|news\s+headline)\b
+| \b(stock|crypto|bitcoin|investment\s+advice)\b
+| \b(travel|vacation|hotel|flight\s+booking)\b
+| \b(calendar|gmail|email\s+draft|meeting\s+prep)\b
+| \b(ceo\s+dashboard|metabase|sql\s+analytics|revenue\s+report)\b
+| \b(homework|essay|poem|joke|story|movie\s+recommend)\b
+| \b(who\s+are\s+you|what\s+is\s+the\s+meaning\s+of\s+life)\b
+| \b(write\s+code\s+for|implement\s+feature|refactor\s+class)\b

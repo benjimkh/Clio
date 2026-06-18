@@ -2,7 +2,7 @@
 
 Maps [Obsidian Help](https://obsidian.md/help/) sections to how Clio implements or defers them. Update this file when Obsidian Help or Clio vault behavior changes.
 
-Doc hub: [README.md](README.md) · vault guide: [OBSIDIAN.md](OBSIDIAN.md) · keywords: [KEYWORDS.md](KEYWORDS.md) · agent pipeline: [../../Forge/docs/CLIO.md](../../Forge/docs/CLIO.md).
+Doc hub: [README.md](README.md) · vault guide: [OBSIDIAN.md](OBSIDIAN.md) · keywords: [KEYWORDS.md](KEYWORDS.md) · agent pipeline: [../docs/architecture/CLIO_PIPELINE.md](../docs/architecture/CLIO_PIPELINE.md).
 
 Legend: **Clio** = automated in vault/sync · **Docs** = documented in [OBSIDIAN.md](OBSIDIAN.md) · **User** = use Obsidian UI · **N/A** = not applicable to doc mirror
 

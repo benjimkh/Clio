@@ -1,5 +1,5 @@
 # Clio vault — repo root `vault/` (override: CLIO_VAULT_ROOT env)
-# Docs: docs/OBSIDIAN.md · ../Forge/docs/CLIO.md
+# Docs: docs/OBSIDIAN.md · docs/architecture/CLIO_PIPELINE.md
 
 teams:
   - Mobile

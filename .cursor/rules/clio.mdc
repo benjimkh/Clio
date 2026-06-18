@@ -8,7 +8,7 @@ alwaysApply: true
 
 **One Hermes profile `clio`** + **inner pipeline**. Greeter/Orchestrator are NOT `hermes profile list` entries.
 
-Docs hub: `docs/README.md` · Vault style: `docs/VAULT_STYLE.md` (Steph Ango) · Keywords: `docs/KEYWORDS.md` · Architecture: `../Forge/docs/ARCHITECTURE.md` · Pipeline: `../Forge/docs/CLIO.md` · Barricades: `../Forge/docs/BARRICADES.md` · UI: `../Forge/docs/DASHBOARD_UI.md` · Hermes slim: `../Forge/docs/HERMES_SKILLS_TOOLS.md` · `./run.sh architecture` · `./run.sh hermes-slim`
+Docs hub: `docs/README.md` · Vault style: `docs/VAULT_STYLE.md` (Steph Ango) · Keywords: `docs/KEYWORDS.md` · Architecture: `docs/architecture/ARCHITECTURE.md` · Pipeline: `docs/architecture/CLIO_PIPELINE.md` · Barricades: `docs/architecture/BARRICADES.md` · UI: `docs/architecture/DASHBOARD_UI.md` · Hermes slim: `docs/architecture/HERMES_SKILLS_TOOLS.md` · `./run.sh architecture` · `./run.sh hermes-slim`
 
 ## Doc keywords (link on first mention)
 
@@ -17,12 +17,12 @@ When editing `docs/`, `README.md`, `AGENTS.md`, souls, or skills — link Clio t
 - **Repo docs** → markdown relative links (`[sync-docs](docs/KEYWORDS.md#sync-docs)`, `[OBSIDIAN.md](docs/OBSIDIAN.md)`)
 - **Vault notes** → wikilinks on first mention (`[[DEEP LINKING]]`) per `docs/VAULT_STYLE.md` · [stephango.com/vault](https://stephango.com/vault)
 - **New vault notes** → `vault/Templates/` (mirror · weekly · reference · clipping · meeting · daily)
-- **Forge terms** → `../Forge/docs/…` — do not duplicate architecture prose
-- **First mention** per section only; barricade IDs (B12, B12b, B13) → `../Forge/docs/BARRICADES.md`
+- **Architecture docs** → `docs/architecture/` — do not duplicate architecture prose
+- **First mention** per section only; barricade IDs (B12, B12b, B13) → `docs/architecture/BARRICADES.md`
 
 ## Dashboard UI (B12 · B12b)
 
-Reference implementation for docs vault agents — `../Forge/docs/DASHBOARD_UI.md`. `./run.sh architecture` enforces pulse deck, agents mesh, bootstrap.
+Reference implementation for docs vault agents — `docs/architecture/DASHBOARD_UI.md`. `./run.sh architecture` enforces pulse deck, agents mesh, bootstrap.
 
 **Kanban (B12b):** pipeline-only — tasks from `kanban_ops` / sync-docs, not manual create. `refreshKanban` 15s poll · `kanban list` / `done` in chat only.
 
@@ -40,8 +40,8 @@ Reference implementation for docs vault agents — `../Forge/docs/DASHBOARD_UI.m
 
 - Other agents: `athena-*`, `artemis-*`, `anna-*`, `metis-*`
 - `filmnet-kmp-core` (unless this agent owns Filmnet implementation)
-- `forge-*` (load only in Forge repo)
+- `forge-*` (disabled in Clio)
 
 ## Modules
 
-Greeter: `Forge/modules/greeter` · `profiles/clio/` · Hermes bridge: `forge_hermes_bridge`
+Greeter: `modules/greeter` · `modules/greeter/profiles/clio/` · Hermes bridge: `forge_hermes_bridge`

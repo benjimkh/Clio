@@ -12,4 +12,4 @@ from src.integrations.prompt_loader import load_prompt
 SYSTEM = load_prompt("vault-convert-translate-persianmind.md")
 ```
 
-Greeter prompt lives in `Forge/modules/greeter/profiles/clio/prompts/`.
+Greeter prompt lives in `modules/greeter/profiles/clio/prompts/`.

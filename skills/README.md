@@ -11,7 +11,7 @@ Slash-only (`disable-model-invocation: true`). **SKILL.md = index** — detail i
 
 - Other agents: `athena-*`, `artemis-*`, `anna-*`, `metis-*`
 - `filmnet-kmp-core` (unless this agent owns Filmnet implementation)
-- `forge-*` (Forge repo only)
+- `forge-*` (disabled — use `clio-*` skills)
 
 ```bash
 ./scripts/sync-skills.sh   # symlinks + hermes-sync (re-applies slim)
@@ -19,6 +19,6 @@ Slash-only (`disable-model-invocation: true`). **SKILL.md = index** — detail i
 ./run.sh hermes-efficiency
 ```
 
-Portal bundled skills **disabled**. [../Forge/docs/HERMES_SKILLS_TOOLS.md](../Forge/docs/HERMES_SKILLS_TOOLS.md)
+Portal bundled skills **disabled**. [docs/architecture/HERMES_SKILLS_TOOLS.md](docs/architecture/HERMES_SKILLS_TOOLS.md)
 
 Governance: `docs/SOUL_GOVERNANCE.md`

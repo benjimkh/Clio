@@ -1,0 +1,14 @@
+[project]
+name = "forge-agent-db"
+version = "0.1.0"
+description = "Per-agent SQLite — domain glossary + memory (0 LLM tier-1)"
+requires-python = ">=3.11"
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["forge_agent_db*"]

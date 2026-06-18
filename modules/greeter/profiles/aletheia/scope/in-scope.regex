@@ -1,0 +1,11 @@
+\b(
+  help|status|rank|ranking|rankings|seo|search|google|serp|keyword|keywords|
+  sitemap|meta|title|canonical|schema|index|indexation|crawl|gsc|
+  incident|incidents|guard|guards|audit|optimize|optimization|visibility|
+  wordpress|wp-cli|post-mortem|recovery|competitor|ctr|impression|
+  backlink|backlinks|link suggestion|link opportunities|authority|
+  kanban|sync|check|analyze|analyse|explain|draft|propose|rewrite|why
+)\b
+|(
+  رتبه|سئو|گوگل|جستجو|کلمه کلیدی|بهینه|ایندکس|متا|بک لینک|لینک
+)

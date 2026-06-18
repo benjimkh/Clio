@@ -1,0 +1,4 @@
+\b(sentry|crash report|queue draft|triage crash|fs-\d+)\b
+| \b(job hunt|resume|cover letter|artemis|apply pack|scan jobs)\b
+| \b(kpi strip|hal dashboard|metis|ceo bi|metabase|parity check)\b
+| \b(weather|recipe|politics|crypto|homework|tell me a joke)\b

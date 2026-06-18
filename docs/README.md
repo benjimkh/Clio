@@ -16,16 +16,17 @@ Hub for repo docs — cross-link on first mention per [KEYWORDS.md](KEYWORDS.md)
 
 Entry points: [../README.md](../README.md) · [../AGENTS.md](../AGENTS.md) · [../.cursor/rules/clio.mdc](../.cursor/rules/clio.mdc)
 
-## Forge (canonical architecture)
+## Architecture (in-repo)
 
 | Doc | Topic |
 |-----|--------|
-| [../../Forge/docs/CLIO.md](../../Forge/docs/CLIO.md) | Pipeline, teams, kanban, vault-native chat |
-| [../../Forge/docs/DASHBOARD_UI.md](../../Forge/docs/DASHBOARD_UI.md) | Pulse deck, agents mesh, kanban live sync (B12b) |
-| [../../Forge/docs/ARCHITECTURE.md](../../Forge/docs/ARCHITECTURE.md) | One Hermes profile + inner pipeline |
-| [../../Forge/docs/BARRICADES.md](../../Forge/docs/BARRICADES.md) | `./run.sh architecture` checks |
-| [../../Forge/docs/HERMES_SKILLS_TOOLS.md](../../Forge/docs/HERMES_SKILLS_TOOLS.md) | Slim profile, tools, skills |
-| [../../Forge/docs/SOULS.md](../../Forge/docs/SOULS.md) | Soul layout pattern (all agents) |
+| [architecture/CLIO_PIPELINE.md](architecture/CLIO_PIPELINE.md) | Pipeline, teams, kanban, vault-native chat |
+| [architecture/DASHBOARD_UI.md](architecture/DASHBOARD_UI.md) | Pulse deck, agents mesh, kanban live sync (B12b) |
+| [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | One Hermes profile + inner pipeline |
+| [architecture/BARRICADES.md](architecture/BARRICADES.md) | `./run.sh architecture` checks |
+| [architecture/HERMES_SKILLS_TOOLS.md](architecture/HERMES_SKILLS_TOOLS.md) | Slim profile, tools, skills |
+| [architecture/SOULS.md](architecture/SOULS.md) | Soul layout pattern |
+| [../modules/README.md](../modules/README.md) | Vendored greeter / hermes-bridge / … packages |
 
 ## Config & vault
 

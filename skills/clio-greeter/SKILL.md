@@ -3,7 +3,7 @@ name: clio-greeter
 description: Greeter via forge_greeter module for Clio. Use /clio-greeter.
 disable-model-invocation: true
 user-invocable: true
-paths: ../Forge/modules/greeter/forge_greeter/runner.py,src/integrations/greeter_runtime.py
+paths: ../modules/greeter/forge_greeter/runner.py,src/integrations/greeter_runtime.py
 ---
 
 # Clio Greeter

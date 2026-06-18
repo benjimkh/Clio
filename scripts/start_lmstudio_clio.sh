@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Load Clio synth model (Forge agent slot) — unload other LLMs when switching.
+# Load Clio synth model — unload other LLMs when switching.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-FORGE="${ROOT}/../Forge"
-SLOTS="${FORGE}/config/lmstudio-slots.env"
+CLIO_ROOT="$ROOT"
+SLOTS="${ROOT}/config/lmstudio-slots.env"
 USER_SLOTS="${HOME}/.config/filmnet/lmstudio-slots.env"
 
 LMS="${LMSTUDIO_CLI:-$HOME/.lmstudio/bin/lms}"

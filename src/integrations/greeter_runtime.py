@@ -15,7 +15,7 @@ from forge_greeter.scope import ScopeConfig
 
 from src.config import PROJECT_ROOT, get_settings
 
-MODULE_ROOT = PROJECT_ROOT.parent / "Forge" / "modules" / "greeter"
+MODULE_ROOT = PROJECT_ROOT / "modules" / "greeter"
 PROFILE = MODULE_ROOT / "profiles" / "clio" / "profile.yaml"
 PROFILE_DIR = PROFILE.parent
 

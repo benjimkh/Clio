@@ -10,13 +10,13 @@ categories:
   - business
 aliases:
   - "Backend scan: neptune/subscriptions"
-created: 2026-06-15
+created: 2026-06-18
 cssclasses:
   - clio-native
   - business-intel
 topic: codebase
 source_repo: clio
-synced_at: 2026-06-15T15:31:53+00:00
+synced_at: 2026-06-18T11:15:00+00:00
 clio_mirror: false
 backend_repo_id: neptune/subscriptions
 backend_vault_slug: neptune-subscriptions

@@ -1,0 +1,4 @@
+\b(jira|sentry|fs-\d+|ticket|crash|player\s+bug)\b
+| \b(job\s+hunt|resume|cover\s+letter|artemis)\b
+| \b(calendar|gmail|email\s+draft)\b
+| \b(weather|recipe|politics|crypto)\b

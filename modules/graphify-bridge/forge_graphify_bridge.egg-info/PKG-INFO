@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: forge-graphify-bridge
+Version: 0.1.0
+Summary: Forge graphify CLI bridge — incremental update + budget-capped query
+Requires-Python: >=3.11

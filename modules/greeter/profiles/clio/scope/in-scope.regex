@@ -1,0 +1,5 @@
+\b(sync|status|graph|graphify|vault|obsidian|docs?|filmnet|repo|manifest|help|consult)\b
+| \b(mobile|qa|tech|weeklies?|archive|general)\b
+| \b(ios|iphone|ipad|android|kmp|kotlin|swift|compose)\b
+| \b(team|technology|player|theme|jira|testing|architecture|development)\b
+| \b(consult|strategy|roadmap|business|prioriti[sz]e|recommend|feature)\b

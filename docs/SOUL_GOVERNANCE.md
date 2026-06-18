@@ -28,5 +28,5 @@ Use `load_prompt()` from `src/integrations/prompt_loader.py` — never long stri
 
 - [../AGENTS.md](../AGENTS.md) — non-negotiables and commands
 - [HERMES.md](HERMES.md) — profile `clio`, modules
-- [../../Forge/docs/SOULS.md](../../Forge/docs/SOULS.md) — Forge parent pattern
-- [../../Forge/docs/AGENT_TEMPLATE.md](../../Forge/docs/AGENT_TEMPLATE.md) — layout limits
+- [../docs/architecture/SOULS.md](../docs/architecture/SOULS.md) — architecture pattern
+- [../docs/architecture/AGENT_TEMPLATE.md](../docs/architecture/AGENT_TEMPLATE.md) — layout limits

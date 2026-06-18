@@ -1,6 +1,6 @@
 # Greeter module
 
-- Package: `../Forge/modules/greeter`
+- Package: `../modules/greeter`
 - Profile: `profiles/clio/` (scope, replies, prompt)
 - Wiring: `src/integrations/greeter_runtime.py`
 
