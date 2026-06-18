@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -36,6 +36,12 @@ from src.integrations.hermes_kanban import (
     list_tasks,
 )
 from src.integrations.kanban_chat import try_handle_kanban_chat
+from src.integrations.external_access_log import (
+    intake_access_summary,
+    log_external_access,
+    read_external_access_log,
+    resolve_external_agent,
+)
 from src.integrations.vault_browser import vault_read_doc, vault_search, vault_tree
 from src.integrations.vault_links import build_link_index
 from src.integrations.lmstudio import LMStudioError
@@ -305,27 +311,101 @@ def api_vault_link_index() -> dict[str, Any]:
     return build_link_index()
 
 
+def _agent_from_request(request: Request, agent: str | None) -> str:
+    header = request.headers.get("X-Filmnet-Agent") or request.headers.get("X-Clio-Agent")
+    return resolve_external_agent(query_agent=agent, header_agent=header)
+
+
 @app.get("/api/vault/search")
 def api_vault_search(
+    request: Request,
     q: str = "",
     team: str | None = None,
     topic: str | None = None,
     limit: int = 50,
+    agent: str | None = None,
 ) -> dict[str, Any]:
-    return vault_search(q, team=team, topic=topic, limit=limit)
+    agent_id = _agent_from_request(request, agent)
+    try:
+        result = vault_search(q, team=team, topic=topic, limit=limit)
+    except Exception as exc:
+        log_external_access(
+            agent=agent_id,
+            endpoint="search",
+            query=q,
+            team=team,
+            result_count=0,
+            ok=False,
+            client_host=request.client.host if request.client else None,
+            error=str(exc),
+        )
+        raise
+    log_external_access(
+        agent=agent_id,
+        endpoint="search",
+        query=q,
+        team=team,
+        result_count=int(result.get("count") or len(result.get("results") or [])),
+        ok=True,
+        client_host=request.client.host if request.client else None,
+    )
+    return result
 
 
 @app.get("/api/vault/doc")
-def api_vault_doc(path: str) -> dict[str, Any]:
+def api_vault_doc(request: Request, path: str, agent: str | None = None) -> dict[str, Any]:
     rel = (path or "").strip()
     if not rel:
         raise HTTPException(400, "Missing path")
+    agent_id = _agent_from_request(request, agent)
     try:
-        return vault_read_doc(rel)
+        doc = vault_read_doc(rel)
     except FileNotFoundError as exc:
+        log_external_access(
+            agent=agent_id,
+            endpoint="doc",
+            path=rel,
+            result_count=0,
+            ok=False,
+            client_host=request.client.host if request.client else None,
+            error=str(exc),
+        )
         raise HTTPException(404, str(exc)) from exc
     except ValueError as exc:
+        log_external_access(
+            agent=agent_id,
+            endpoint="doc",
+            path=rel,
+            result_count=0,
+            ok=False,
+            client_host=request.client.host if request.client else None,
+            error=str(exc),
+        )
         raise HTTPException(400, str(exc)) from exc
+    log_external_access(
+        agent=agent_id,
+        endpoint="doc",
+        path=rel,
+        result_count=1,
+        ok=True,
+        client_host=request.client.host if request.client else None,
+    )
+    return doc
+
+
+@app.get("/api/external/access-log")
+def api_external_access_log(
+    limit: int = 50,
+    agent: str | None = None,
+) -> dict[str, Any]:
+    """Recent vault API calls from external agents (intake gateway, panel, …)."""
+    entries = read_external_access_log(limit=min(max(limit, 1), 200), agent=agent)
+    intake = intake_access_summary(within_minutes=60)
+    return {
+        "entries": entries,
+        "intake": intake,
+        "total": len(entries),
+    }
 
 
 @app.post("/api/vault/open-obsidian")

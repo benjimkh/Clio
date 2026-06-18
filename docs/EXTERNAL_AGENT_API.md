@@ -8,7 +8,8 @@ Clio is the **canonical vault** for Filmnet knowledge. Other agents (AI-OPS inta
 |------|--------|
 | Default URL | `http://127.0.0.1:8799` |
 | Health | `GET /api/ping` · `GET /api/health` |
-| Search | `GET /api/vault/search?q=…&limit=…` (keyword + **graphify** hybrid when graph built) |
+| Search | `GET /api/vault/search?q=…&limit=…&agent=…` (keyword + **graphify** hybrid when graph built) |
+| Access log | `GET /api/external/access-log?agent=filmnet-intake` — Clio **Overview → Intake ↔ Clio** · AI-OPS panel **`/v2/clio` → Intake access log** |
 | Graph query | `POST /api/graphify/query` · body `{"question":"…","budget":800}` |
 | Read doc | `GET /api/vault/doc?path=…` |
 | Tree | `GET /api/vault/tree` |
@@ -23,8 +24,18 @@ Filmnet agents should use the **AI-OPS vault gateway** (per-agent cache + contra
 Hybrid ranker: tier-1 keyword scan of vault paths/bodies, merged with **graphify** graph traversal when `vault/graphify-out/graph.json` exists (`CLIO_VAULT_SEARCH_GRAPHIFY=1` default). AI-OPS intake and runtime retrieval use this endpoint — no separate graphify call needed.
 
 ```
-GET /api/vault/search?q=deeplink+live&limit=10
+GET /api/vault/search?q=deeplink+live&limit=10&agent=filmnet-intake
 ```
+
+Optional identity (for Clio access log):
+
+| Param / header | Example |
+|----------------|---------|
+| `agent=` query | `filmnet-intake` |
+| `X-Filmnet-Agent` | `filmnet-intake` |
+| `X-Clio-Agent` | `filmnet-intake` |
+
+AI-OPS gateway passes `agent` automatically on cache miss.
 
 Response shape:
 

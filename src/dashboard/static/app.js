@@ -636,6 +636,73 @@ function renderOverview() {
       errEl.classList.add("hidden");
     }
   }
+
+  refreshIntakeAccessLog().catch(() => {});
+}
+
+async function refreshIntakeAccessLog() {
+  const tbody = document.getElementById("intake-access-tbody");
+  const meta = document.getElementById("intake-access-meta");
+  const pill = document.getElementById("intake-status-pill");
+  if (!tbody) return;
+  try {
+    const data = await api("/api/external/access-log?limit=40&agent=intake");
+    const intake = data.intake || {};
+    const rows = (data.entries || []).filter((r) =>
+      String(r.agent || "").toLowerCase().includes("intake"),
+    );
+    if (pill) {
+      if (intake.connected) {
+        pill.textContent = "Connected";
+        pill.className = "integration-status integration-status--ok";
+      } else if (rows.length) {
+        pill.textContent = "Stale";
+        pill.className = "integration-status integration-status--warn";
+      } else {
+        pill.textContent = "No intake yet";
+        pill.className = "integration-status integration-status--idle";
+      }
+    }
+    if (meta) {
+      const parts = [];
+      if (intake.last_at) parts.push(`Last request ${formatRelativeTime(intake.last_at)}`);
+      if (intake.requests_recent != null) {
+        parts.push(`${intake.requests_recent} in last ${intake.window_minutes || 60}m`);
+      }
+      meta.innerHTML = [
+        intake.last_at ? esc(`Last request ${formatRelativeTime(intake.last_at)}`) : "",
+        intake.requests_recent != null
+          ? esc(`${intake.requests_recent} in last ${intake.window_minutes || 60}m`)
+          : "",
+        "Pass <code>agent=filmnet-intake</code> from AI-OPS gateway",
+      ]
+        .filter(Boolean)
+        .join(" · ");
+    }
+    if (!rows.length) {
+      tbody.innerHTML =
+        '<tr><td colspan="6" class="muted">No intake requests logged yet. Send a Telegram task after AI-OPS passes <code>agent=filmnet-intake</code> on vault search.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = rows
+      .map((r) => {
+        const q = r.endpoint === "doc" ? r.path : r.query;
+        const status = r.ok
+          ? `<span class="integration-status integration-status--ok">OK</span>`
+          : `<span class="integration-status integration-status--bad">Fail</span>`;
+        return `<tr>
+          <td>${esc(formatRelativeTime(r.ts) || r.ts || "—")}</td>
+          <td><code>${esc(r.agent || "—")}</code></td>
+          <td>${esc(r.endpoint || "—")}</td>
+          <td class="external-access__query" title="${esc(q || "")}">${esc((q || "—").slice(0, 72))}${(q || "").length > 72 ? "…" : ""}</td>
+          <td class="num">${esc(String(r.result_count ?? "—"))}</td>
+          <td>${status}</td>
+        </tr>`;
+      })
+      .join("");
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="6" class="muted">${esc(e.message)}</td></tr>`;
+  }
 }
 
 function renderGraphStats() {
@@ -2415,10 +2482,19 @@ document.body.addEventListener("click", (e) => {
   if (e.target.closest("[data-retry-agents]")) refresh();
 });
 
+document.getElementById("btn-intake-log-refresh")?.addEventListener("click", () => {
+  refreshIntakeAccessLog().catch(() => {});
+});
+
 renderBootstrapSkeleton();
 refresh();
 setInterval(() => refresh().catch(() => {}), 60000);
 setInterval(() => refreshKanban().catch(() => {}), 15000);
+setInterval(() => {
+  if (document.getElementById("panel-overview")?.classList.contains("active")) {
+    refreshIntakeAccessLog().catch(() => {});
+  }
+}, 15000);
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") refreshKanban({ forceBoard: isKanbanTabActive() }).catch(() => {});
 });
