@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clio · Filmnet docs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css?v=63" />
+</head>
+<body>
+  <div class="bg-glow bg-glow--gold" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--teal" aria-hidden="true"></div>
+  <div class="bg-grain" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar glass">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.2"/><path d="M10 22c2-6 4-10 6-12 2 2 4 6 6 12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="16" cy="11" r="2" fill="currentColor"/></svg>
+        </div>
+        <div>
+          <h1>Clio</h1>
+          <span class="subtitle">Filmnet docs · Obsidian vault · Graphify</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="token-usage" id="token-usage" aria-label="Agent activity"></div>
+        <div class="status-pill glass-inset" id="status-pill">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-label">Connecting…</span>
+        </div>
+        <button type="button" id="btn-open-vault" class="btn btn-ghost">
+          <span class="btn-icon-svg" aria-hidden="true">◈</span> Obsidian
+        </button>
+        <button type="button" id="btn-sync" class="btn btn-primary">
+          <span class="btn-icon-svg" aria-hidden="true">↻</span> Sync docs
+        </button>
+        <button type="button" id="btn-graphify" class="btn btn-ghost">
+          <span class="btn-icon-svg" aria-hidden="true">◎</span> Rebuild graph
+        </button>
+      </div>
+    </header>
+
+    <nav class="tabs glass" id="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="overview" class="active"><span class="tab-icon">◉</span> Overview</button>
+      <button type="button" role="tab" data-tab="vault"><span class="tab-icon">▤</span> Vault</button>
+      <button type="button" role="tab" data-tab="repos"><span class="tab-icon">⎇</span> Repos</button>
+      <button type="button" role="tab" data-tab="graph"><span class="tab-icon">◈</span> Graph</button>
+      <button type="button" role="tab" data-tab="agents"><span class="tab-icon">◉</span> Agents</button>
+      <button type="button" role="tab" data-tab="kanban"><span class="tab-icon">▤</span> Kanban <span id="badge-kanban" class="badge hidden">0</span></button>
+      <button type="button" role="tab" data-tab="approvals"><span class="tab-icon">✓</span> Approvals <span id="badge-approvals" class="badge hidden">0</span></button>
+      <button type="button" role="tab" data-tab="chat"><span class="tab-icon">◇</span> Chat</button>
+    </nav>
+
+    <main>
+      <section id="panel-overview" class="panel active" role="tabpanel">
+        <div class="pulse-deck" id="pulse-deck" aria-label="Docs pulse and integrations">
+          <div class="deck-wrapper deck-wrapper--pulse">
+            <article class="deck-card deck-card--pulse" id="deck-pulse"></article>
+          </div>
+          <div class="deck-wrapper deck-wrapper--vault">
+            <div id="deck-vault" class="deck-card deck-card--vault"></div>
+          </div>
+          <div class="deck-wrapper deck-wrapper--graphify">
+            <div id="deck-graphify" class="deck-card deck-card--graphify"></div>
+          </div>
+        </div>
+        <div class="cards" id="overview-cards"></div>
+        <div id="overview-errors" class="alert hidden"></div>
+      </section>
+
+      <section id="panel-vault" class="panel vault-panel" role="tabpanel">
+        <div class="vault-layout glass">
+          <aside class="vault-sidebar">
+            <div class="sidebar-head">
+              <h3>Browse</h3>
+              <span class="vault-count muted" id="vault-count"></span>
+              <button type="button" id="vault-tree-refresh" class="btn btn-sm btn-ghost" title="Refresh vault tree">↻</button>
+            </div>
+            <div class="vault-search-wrap">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input type="search" id="vault-search" placeholder="Search titles, paths, content…" autocomplete="off" />
+              <button type="button" id="vault-search-clear" class="btn-icon" title="Clear">×</button>
+            </div>
+            <div class="vault-filters" id="vault-team-filters"></div>
+            <div class="vault-tree-wrap">
+              <div id="vault-search-results" class="vault-search-results hidden"></div>
+              <div id="vault-tree" class="vault-tree"></div>
+            </div>
+          </aside>
+          <article class="vault-doc" id="vault-doc">
+            <div class="vault-doc-empty">
+              <div class="empty-illustration" aria-hidden="true">📜</div>
+              <h3>Select a document</h3>
+              <p class="muted">Browse by team — <strong>Business</strong> for backend scans &amp; competitors, or search all notes.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="panel-repos" class="panel" role="tabpanel">
+        <div class="panel-head">
+          <h2>Configured repos</h2>
+          <p class="muted">Sources mapped in <code>config/vault_map.yaml</code>.</p>
+        </div>
+        <div class="table-wrap glass">
+          <table class="data-table" id="repos-table">
+            <thead><tr><th>Repo</th><th>Path</th><th class="num">Files</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="panel-graph" class="panel" role="tabpanel">
+        <div class="panel-head">
+          <h2>Graphify</h2>
+          <p class="muted">Knowledge graph from vault docs · budget-capped BFS query.</p>
+        </div>
+        <div class="stat-grid" id="graph-stats"></div>
+        <div class="sample-queries" id="graph-samples">
+          <span class="sample-label">Try:</span>
+          <button type="button" class="sample-chip" data-q="JIRA FS ticket labels">JIRA labels</button>
+          <button type="button" class="sample-chip" data-q="player testing architecture">Player testing</button>
+          <button type="button" class="sample-chip" data-q="deep linking navigation">Deep linking</button>
+          <button type="button" class="sample-chip" data-q="clean architecture standards">Architecture</button>
+        </div>
+        <div class="graph-card glass">
+          <form id="graph-form" class="graph-form">
+            <label class="field-label" for="graph-question">Question</label>
+            <textarea id="graph-question" rows="4" placeholder="What does JIRA.md say about FS ticket format?"></textarea>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Query graphify</button>
+            </div>
+          </form>
+          <div id="graph-results" class="graph-results is-empty">
+            <p id="graph-placeholder" class="graph-placeholder muted">Ask a question above — or pick a sample query.</p>
+            <div id="graph-results-body" class="graph-results-body hidden">
+              <div class="graph-headline glass">
+                <h3 id="graph-headline"></h3>
+                <p id="graph-meta" class="muted"></p>
+                <p id="graph-fallback-note" class="muted hidden"></p>
+              </div>
+              <div class="graph-split">
+                <div class="graph-viz-wrap glass">
+                  <div class="graph-viz-head">
+                    <span class="answer-label">Subgraph</span>
+                    <div class="graph-viz-head-actions">
+                      <span id="graph-viz-meta" class="muted graph-viz-meta"></span>
+                      <div class="graph-viz-controls" aria-label="Graph zoom controls">
+                        <button type="button" class="graph-viz-btn" id="graph-zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+                        <button type="button" class="graph-viz-btn" id="graph-zoom-reset" title="Fit graph" aria-label="Fit graph">⊡</button>
+                        <button type="button" class="graph-viz-btn" id="graph-zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="graph-viz" class="graph-viz" aria-label="Query subgraph visualization"></div>
+                </div>
+                <div class="graph-refs-wrap">
+                  <div class="answer-label">References</div>
+                  <div id="graph-refs" class="graph-refs"></div>
+                </div>
+              </div>
+              <details class="graph-raw-details">
+                <summary>Raw graphify output</summary>
+                <pre id="graph-answer" class="code-block"></pre>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-agents" class="panel" role="tabpanel">
+        <div class="panel-head">
+          <h2>Agent mesh</h2>
+          <p class="muted">Click an agent card to flip for status, usage, and example prompts.</p>
+        </div>
+        <div class="agents-layout">
+          <div class="agents-radar-wrap glass">
+            <div class="radar-chart">
+              <canvas id="agents-radar" width="320" height="320" aria-label="Agent health radar"></canvas>
+              <div class="radar-labels" id="radar-labels" aria-hidden="true"></div>
+            </div>
+            <div class="radar-legend" id="radar-legend"></div>
+          </div>
+          <div class="agents-grid" id="agents-grid"></div>
+        </div>
+      </section>
+
+      <section id="panel-kanban" class="panel" role="tabpanel">
+        <div class="panel-head">
+          <h2>Pipeline kanban</h2>
+          <p class="muted">
+            Auto tasks from <strong>Sync docs</strong> and graphify — assignees <code>sync</code> · <code>graphify</code> · <code>clio</code> only.
+            Chat: <code>kanban list</code> · <code>kanban done t_…</code>
+          </p>
+        </div>
+        <div class="kanban-toolbar">
+          <button id="btn-kanban-refresh" class="btn btn-ghost" type="button">Refresh</button>
+          <span id="kanban-meta" class="muted"></span>
+        </div>
+        <div id="kanban-board" class="kanban-board" aria-label="Kanban board"></div>
+      </section>
+
+      <section id="panel-approvals" class="panel" role="tabpanel">
+        <div class="panel-head">
+          <h2>Approvals</h2>
+          <p class="muted">Vault patches and other side effects — review before apply.</p>
+        </div>
+        <div id="approvals-list" class="stack"></div>
+      </section>
+
+      <section id="panel-chat" class="panel" role="tabpanel">
+        <div class="panel-head panel-head--compact">
+          <h2>Chat</h2>
+        </div>
+
+        <div class="chat-shell glass">
+          <div class="chat-segmented" id="chat-segmented" data-active="ops" role="tablist" aria-label="Chat mode">
+            <span class="chat-segment-thumb" id="chat-segment-thumb" aria-hidden="true"></span>
+            <button type="button" class="chat-segment active" data-chat-mode="ops" role="tab" aria-selected="true">
+              <span class="chat-segment-inner">
+                <span class="chat-segment-icon" aria-hidden="true">⚡</span>
+                <span class="chat-segment-text">
+                  <span class="chat-segment-label">Ops</span>
+                  <span class="chat-segment-sub">Commands &amp; query</span>
+                </span>
+              </span>
+            </button>
+            <button type="button" class="chat-segment" data-chat-mode="consult" role="tab" aria-selected="false">
+              <span class="chat-segment-inner">
+                <span class="chat-segment-icon" aria-hidden="true">◎</span>
+                <span class="chat-segment-text">
+                  <span class="chat-segment-label">Consult</span>
+                  <span class="chat-segment-sub">Decide &amp; spec features</span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <div class="chat-panels">
+            <div id="chat-mode-ops" class="chat-mode-panel active" role="tabpanel">
+              <header class="chat-panel-intro">
+                <h3>Ops</h3>
+                <p class="muted"><strong>Ops = know.</strong> Facts from vault and backend repos — no PRD drafting.</p>
+              </header>
+              <div class="chat-routing-hint muted" role="note">
+                <p><strong>Routes here (tier-1, 0 LLM):</strong></p>
+                <ul>
+                  <li>Repo features · architecture → <code>codebase_features</code></li>
+                  <li>Admin ownership · Anouk/Anil rules → <code>product_kb</code></li>
+                  <li>Who owns X · team lookup → teams index</li>
+                  <li>Vault docs · graphify search</li>
+                </ul>
+                <p>New features · strategy · PRDs → switch to <strong>Consult</strong>.</p>
+              </div>
+              <div class="chat-quick-cmds" id="chat-quick-cmds" aria-label="Quick commands">
+                <button type="button" class="chat-cmd-chip" data-cmd="sync">sync</button>
+                <button type="button" class="chat-cmd-chip" data-cmd="status">status</button>
+                <button type="button" class="chat-cmd-chip" data-cmd="kanban list">kanban list</button>
+                <button type="button" class="chat-cmd-chip" data-cmd="remember: ">remember</button>
+                <button type="button" class="chat-cmd-chip" data-cmd="help">help</button>
+              </div>
+              <div class="chat-sample-row" id="chat-ops-samples">
+                <span class="sample-label">Ask vault:</span>
+                <button type="button" class="sample-chip" data-q="What does JIRA.md say about FS ticket labels?">JIRA labels</button>
+                <button type="button" class="sample-chip" data-q="player architecture layers">Player</button>
+                <button type="button" class="sample-chip" data-q="Who owns subscription entitlement?">Ownership</button>
+              </div>
+              <div class="chat-log-wrap">
+                <div id="chat-log" class="chat-log">
+                  <div class="chat-welcome muted">
+                    <strong>Ops</strong> — commands, vault Q&amp;A, repo features, ownership facts. Same graphify engine as the Graph tab.
+                  </div>
+                </div>
+              </div>
+              <details class="query-log-panel" id="query-log-panel">
+                <summary>Recent query routes</summary>
+                <ul id="query-log-list" class="query-log-list muted"></ul>
+              </details>
+              <form id="chat-form" class="chat-composer">
+                <input id="chat-input" type="text" placeholder="sync, graph: …, or ask about vault docs…" autocomplete="off" />
+                <button type="submit" class="btn btn-primary">Send</button>
+              </form>
+            </div>
+
+            <div id="chat-mode-consult" class="chat-mode-panel" role="tabpanel" hidden>
+              <header class="chat-panel-intro">
+                <h3>Consult</h3>
+                <p class="muted"><strong>Consult = decide.</strong> Strategy, competitive gaps, feature PRDs (vault + wireframes).</p>
+              </header>
+              <div class="chat-routing-hint muted" role="note">
+                <p><strong>Routes here:</strong></p>
+                <ul>
+                  <li>Feature ideas → <code>consult_feature_bake</code> (PRD + wireframes)</li>
+                  <li>Strategy / tradeoffs → <code>consult_synth</code> with KB retrieval</li>
+                  <li>Competitor gaps → vault learnings · <code>./run.sh competitor-scan</code></li>
+                </ul>
+              </div>
+              <div class="chat-sample-row" id="chat-consult-samples">
+                <span class="sample-label">Try:</span>
+                <button type="button" class="sample-chip" data-q="What should we prioritize — mobile or TV roadmap?">Mobile vs TV</button>
+                <button type="button" class="sample-chip" data-q="We are planning Shorts on Camila + KMP: vertical catalog clips, watch-only, SVOD subscribers, v1 likes only">Shorts PRD</button>
+                <button type="button" class="sample-chip" data-q="What are our competitive gaps vs Filimo?">Competitive gaps</button>
+              </div>
+              <form id="chat-consult-form" class="chat-stack-form">
+                <label class="field">
+                  <span>Question or feature idea</span>
+                  <textarea id="chat-consult-input" rows="4" placeholder="Strategy question or feature to bake into a PRD…"></textarea>
+                </label>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Ask Clio</button>
+                </div>
+              </form>
+              <section class="chat-results-section" id="chat-consult-results" aria-live="polite">
+                <h4 class="chat-results-label">Answer</h4>
+                <div class="chat-results-body">
+                  <p id="chat-consult-placeholder" class="muted chat-results-empty">Describe a feature or ask a strategy question — PRDs use the product playbook (impact, QA, rollback, owners). Save via Plan tab.</p>
+                  <div id="chat-consult-body" class="chat-query-body hidden"></div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer muted">
+      Clio · muse of history · port 8799
+    </footer>
+  </div>
+  <script src="/static/app.js?v=69"></script>
+</body>
+</html>
+
+
+

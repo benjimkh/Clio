@@ -1,0 +1,41 @@
+# Competitor registry — public research only (no auth)
+# Updated by competitor_research.py tier-1 fetch
+
+seed_competitors:
+  - id: filmnet
+    name: Filmnet
+    domain: filmnet.ir
+    role: baseline
+    urls:
+      - https://filmnet.ir/
+      - https://filmnet.ir/help
+  - id: filimo
+    name: Filimo
+    domain: filimo.com
+    role: competitor
+    urls:
+      - https://www.filimo.com/
+      - https://www.filimo.com/help
+  - id: namava
+    name: Namava
+    domain: namava.ir
+    role: competitor
+    urls:
+      - https://www.namava.ir/
+  - id: aparat
+    name: Aparat
+    domain: aparat.com
+    role: competitor
+    urls:
+      - https://www.aparat.com/
+  - id: telewebion
+    name: Telewebion
+    domain: telewebion.com
+    role: competitor
+    urls:
+      - https://telewebion.com/
+
+search_queries:
+  - "Iran VOD streaming service 2025 2026"
+  - "سرویس VOD ایران فیلم سریال"
+  - "پلتفرم تماشای آنلاین ایران رقبا"

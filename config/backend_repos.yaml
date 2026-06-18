@@ -1,0 +1,67 @@
+# Backend repos for Clio business intelligence (tier-1 clone + scan)
+# Docs: vault/References/Business/
+
+root: /Users/benji/Desktop/Develop/backend
+git_host: git.scratnet.com
+default_branch: develop
+
+repos:
+  - group: neptune
+    name: subscriptions
+  - group: filmnet-vod
+    name: filmnet.vod.subscription
+  - group: scrat
+    name: scrat
+  - group: neptune
+    name: cdn-manager
+  - group: filmnet-vod
+    name: filmnetvodtools
+  - group: filmnet-vod
+    name: filmnet-bot
+  - group: filmnet-vod
+    name: payment
+  - group: filmnet-vod
+    name: iplocator
+  - group: neptune
+    name: notification-management
+  - group: filmnet-vod
+    name: thirdpartydataservice
+  - group: neptune
+    name: user-activity
+  - group: neptune
+    name: vast
+  - group: filmnet-vod
+    name: watchstat
+  - group: filmnet-vod
+    name: edge-monitoring
+    branch: main
+  - group: neptune
+    name: edge-manager
+    branch: main
+  - group: neptune
+    name: precache-manager
+    branch: main
+  - group: scrat
+    name: recommendation-system
+  - group: neptune
+    name: backofficeapigateway
+  - group: neptune
+    name: grpc-contract
+  - group: neptune
+    name: precache-agent
+  - group: neptune
+    name: cdndasbord
+  - group: neptune
+    name: cdn-monitoring-manager
+  - group: neptune
+    name: ga4worker
+  - group: filmnet-vod
+    name: intrack-worker
+  - group: filmnet-vod
+    name: bulkactions
+  - group: filmnet-vod
+    name: iplocator-panel
+  - group: filmnet-vod
+    name: admin-panel
+  - group: scrat
+    name: indra

@@ -1,0 +1,27 @@
+# Frontend repos for Clio business intelligence (tier-1 clone + scan)
+# Vault output: References/Business/Frontend/
+# Docs: vault/References/Business/README.md
+
+root: /Users/benji/Desktop/Develop/frontend
+git_host: git.scratnet.com
+default_branch: develop
+
+repos:
+  - group: scrat
+    name: camila
+    local_path: /Users/benji/Desktop/Develop/camila
+  - group: scrat
+    name: carla
+    local_path: /Users/benji/Desktop/Develop/carla
+  - group: scrat
+    name: anil
+  - group: neptune
+    name: anouk
+  - group: filmnet-v2
+    name: filmnet-admin-panel
+  - group: filmnet-v2
+    name: custom-landing
+  - group: scrat
+    name: indra
+    local_path: /Users/benji/Desktop/Develop/Indra
+    mobile_lane: legacy  # vault tree: Mobile → Legacy (not Frontend/repos)

@@ -1,0 +1,19 @@
+{
+  "alwaysUpdateLinks": true,
+  "newLinkFormat": "shortest",
+  "useMarkdownLinks": false,
+  "showUnsupportedFiles": false,
+  "promptDelete": false,
+  "userIgnoreFilters": [
+    "Filmnet/graphify-out/**",
+    "**/graphify-out/**",
+    "**/.graphify_*"
+  ],
+  "attachmentFolderPath": "Attachments",
+  "pdfExportSettings": {
+    "pageSize": "A4",
+    "landscape": false,
+    "margin": "0",
+    "downscalePercent": 100
+  }
+}

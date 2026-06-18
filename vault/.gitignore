@@ -1,0 +1,8 @@
+# Obsidian — local vault (git later). Ignore volatile UI state.
+.obsidian/workspace.json
+.obsidian/workspaces.json
+.obsidian/graph.json
+.trash/
+
+# Clio runtime (keep graphify-out outside vault or here if excluded)
+# graphify-out/

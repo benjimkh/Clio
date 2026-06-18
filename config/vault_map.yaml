@@ -1,0 +1,91 @@
+# Clio vault — repo root `vault/` (override: CLIO_VAULT_ROOT env)
+# Docs: docs/OBSIDIAN.md · ../Forge/docs/CLIO.md
+
+teams:
+  - Mobile
+  - Frontend
+  - Backend
+  - QA
+  - General
+  - Tech
+  - Infra
+  - DevOps
+  - Archive
+  - Weeklies
+
+vault_root: /Users/benji/Desktop/Develop/HERMES/Clio/vault
+vault_team_root: Filmnet
+# Index full vault (Filmnet mirror + References/Filmnet-KB) for graphify query
+graphify_corpus: vault
+
+sync_policy:
+  on_upstream_new: create
+  on_upstream_modify: update_body
+  on_upstream_delete: mark_stale
+
+repos:
+  - id: filmnet-kmp
+    path: /Users/benji/Desktop/Develop/Filmnet-KMP
+    watch_globs:
+      - "docs/**/*.md"
+    rules:
+      - prefix: docs/testing/
+        team: QA
+        topic_from: segment
+      - prefix: docs/validation/
+        team: QA
+        topic_from: segment
+      - prefix: docs/architecture/
+        team: Tech
+        topic_from: segment
+      - prefix: docs/standards/
+        team: Tech
+        topic_from: segment
+      - prefix: docs/archive/
+        team: Archive
+        topic_from: segment
+      - prefix: docs/guides/
+        team: General
+        topic_from: segment
+      - prefix: docs/kb/
+        team: General
+        topic_from: segment
+      - prefix: docs/product/
+        team: General
+        topic_from: segment
+      - prefix: docs/features/
+        team: General
+        topic_from: segment
+      - prefix: docs/weeklies/
+        team: Weeklies
+        topic_from: segment
+      - prefix: docs/weekly/
+        team: Weeklies
+        topic_from: segment
+    default:
+      team: Mobile
+      topic_from: segment
+
+  # Org-wide Filmnet KB — cross-team ownership, product, workflows (see ./run.sh sync-knowledge)
+  - id: filmnet-knowledge
+    optional: true
+    path: /Users/benji/Desktop/Develop/HERMES/Anna/knowledge/shared/filmnet-knowledge
+    watch_globs:
+      - "**/*.md"
+    vault_prefix: References/Filmnet-KB
+    vault_topic: filmnet-kb
+    rules:
+      - prefix: knowledge/company/
+        team: General
+      - prefix: product-KB/
+        team: General
+      - prefix: knowledge/workflows/
+        team: General
+      - prefix: knowledge/questions/
+        team: General
+      - prefix: knowledge/systems/
+        team: General
+      - prefix: knowledge/source-code-discovery/
+        team: Tech
+    default:
+      team: General

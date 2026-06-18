@@ -1,0 +1,19 @@
+# filmnet.ir public crawl — tier-1 fetch + optional Claude synthesis (once)
+# Consult reads vault Learnings/ + data/cache/filmnet_site_intel.json thereafter
+
+seed_urls:
+  - url: https://filmnet.ir/
+    label: home
+  - url: https://filmnet.ir/contents
+    label: catalog
+  - url: https://filmnet.ir/cinema-online
+    label: cinema-online
+  - url: https://filmnet.ir/packages
+    label: packages
+  - url: https://filmnet.ir/categories
+    label: categories
+
+# Public pages only — no login, no authenticated app teardown
+notes: |
+  filmnet.ir is heavily client-rendered; tier-1 fetch may return shell HTML.
+  Claude must mark SPA/unknown areas explicitly — do not invent logged-in UX.

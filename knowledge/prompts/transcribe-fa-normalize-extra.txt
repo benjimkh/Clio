@@ -1,0 +1,7 @@
+# Extra STT post-corrections (regex|replacement, one per line). Applied after built-in rules.
+# Override entire file via CLIO_TRANSCRIBE_NORMALIZE_EXTRA in .env, or point elsewhere with
+# CLIO_TRANSCRIBE_NORMALIZE_RULES=/path/to/rules.txt
+#
+# Examples (uncomment to enable):
+# \bفیلم\s*نت\b|Filmnet
+# \bاستند\s*آپ\b|standup

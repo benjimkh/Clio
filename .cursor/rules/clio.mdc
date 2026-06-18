@@ -1,0 +1,47 @@
+---
+description: Clio — Hermes-first agent profile
+globs: "**/*"
+alwaysApply: true
+---
+
+# Clio
+
+**One Hermes profile `clio`** + **inner pipeline**. Greeter/Orchestrator are NOT `hermes profile list` entries.
+
+Docs hub: `docs/README.md` · Vault style: `docs/VAULT_STYLE.md` (Steph Ango) · Keywords: `docs/KEYWORDS.md` · Architecture: `../Forge/docs/ARCHITECTURE.md` · Pipeline: `../Forge/docs/CLIO.md` · Barricades: `../Forge/docs/BARRICADES.md` · UI: `../Forge/docs/DASHBOARD_UI.md` · Hermes slim: `../Forge/docs/HERMES_SKILLS_TOOLS.md` · `./run.sh architecture` · `./run.sh hermes-slim`
+
+## Doc keywords (link on first mention)
+
+When editing `docs/`, `README.md`, `AGENTS.md`, souls, or skills — link Clio terms per **`docs/KEYWORDS.md`**:
+
+- **Repo docs** → markdown relative links (`[sync-docs](docs/KEYWORDS.md#sync-docs)`, `[OBSIDIAN.md](docs/OBSIDIAN.md)`)
+- **Vault notes** → wikilinks on first mention (`[[DEEP LINKING]]`) per `docs/VAULT_STYLE.md` · [stephango.com/vault](https://stephango.com/vault)
+- **New vault notes** → `vault/Templates/` (mirror · weekly · reference · clipping · meeting · daily)
+- **Forge terms** → `../Forge/docs/…` — do not duplicate architecture prose
+- **First mention** per section only; barricade IDs (B12, B12b, B13) → `../Forge/docs/BARRICADES.md`
+
+## Dashboard UI (B12 · B12b)
+
+Reference implementation for docs vault agents — `../Forge/docs/DASHBOARD_UI.md`. `./run.sh architecture` enforces pulse deck, agents mesh, bootstrap.
+
+**Kanban (B12b):** pipeline-only — tasks from `kanban_ops` / sync-docs, not manual create. `refreshKanban` 15s poll · `kanban list` / `done` in chat only.
+
+**Hermes** = primary runtime. **Dashboard** = tabs + tier-1 cron + Approvals.
+
+## Barricades (non-negotiable)
+
+1. Python orchestrator routes known intents — not LLM delegation on Qwen 9B slim
+2. `greeter` + `hermes-bridge` modules in requirements.txt
+3. Tier-1 cron = 0 LLM
+4. External writes → Approvals tab only
+5. Lean souls/skills — `./run.sh souls`
+
+## Disabled skills
+
+- Other agents: `athena-*`, `artemis-*`, `anna-*`, `metis-*`
+- `filmnet-kmp-core` (unless this agent owns Filmnet implementation)
+- `forge-*` (load only in Forge repo)
+
+## Modules
+
+Greeter: `Forge/modules/greeter` · `profiles/clio/` · Hermes bridge: `forge_hermes_bridge`

@@ -1,0 +1,54 @@
+# Filmnet/Backend/ vault topics — all backend repos + curated guides.
+# Regenerate: ./run.sh backend-vault-docs
+
+topics:
+  - id: root
+    title: Backend hub
+  - id: architecture
+    title: Architecture & product fit
+  - id: subscriptions
+    title: Subscriptions & billing
+    repos:
+      - neptune/subscriptions
+      - filmnet-vod/filmnet.vod.subscription
+      - filmnet-vod/payment
+  - id: catalog-api
+    title: Catalog & client API
+    repos:
+      - scrat/scrat
+      - scrat/recommendation-system
+      - neptune/backofficeapigateway
+      - neptune/grpc-contract
+  - id: streaming-cdn
+    title: Streaming & CDN
+    repos:
+      - neptune/cdn-manager
+      - neptune/edge-manager
+      - neptune/precache-manager
+      - neptune/precache-agent
+      - neptune/vast
+      - filmnet-vod/edge-monitoring
+      - neptune/cdndasbord
+      - neptune/cdn-monitoring-manager
+  - id: playback-analytics
+    title: Playback & analytics
+    repos:
+      - filmnet-vod/watchstat
+      - neptune/user-activity
+      - filmnet-vod/iplocator
+      - filmnet-vod/iplocator-panel
+      - neptune/ga4worker
+  - id: integrations
+    title: Integrations & notifications
+    repos:
+      - neptune/notification-management
+      - filmnet-vod/thirdpartydataservice
+      - filmnet-vod/intrack-worker
+  - id: operations
+    title: Ops & admin tooling
+    repos:
+      - filmnet-vod/filmnetvodtools
+      - filmnet-vod/filmnet-bot
+      - filmnet-vod/bulkactions
+      - filmnet-vod/admin-panel
+      - scrat/indra

@@ -1,0 +1,31 @@
+#!/bin/bash
+# Clio Mac app — open Obsidian vault from Finder double-click.
+set +e
+set +u
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+BUNDLE_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
+DIST_DIR="$(cd "$BUNDLE_DIR/.." && pwd)"
+BUILT_ROOT="__CLIO_ROOT__"
+
+if [[ -f "$BUILT_ROOT/run.sh" ]]; then
+  ROOT="$BUILT_ROOT"
+elif [[ -f "$DIST_DIR/../run.sh" ]]; then
+  ROOT="$(cd "$DIST_DIR/.." && pwd)"
+else
+  /usr/bin/osascript <<'OSA' 2>/dev/null
+display alert "Clio" message "Repo peida nashod. App ro az dist/Clio.app baz kon." as critical
+OSA
+  exit 1
+fi
+
+export CLIO_GUI=1
+export HOME="${HOME:-$(eval echo ~$(id -un))}"
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH:-}"
+
+LOG="$ROOT/data/audit/launch.log"
+mkdir -p "$(dirname "$LOG")"
+echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) app double-click root=${ROOT}" >>"$LOG"
+
+cd "$ROOT" || exit 1
+exec /bin/bash "$ROOT/scripts/launch_clio.sh" --app >>"$LOG" 2>&1

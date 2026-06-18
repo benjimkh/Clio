@@ -1,0 +1,31 @@
+[
+  {
+    "id": "farzan_who",
+    "question": "who is farzan",
+    "expect_route_contains": "person",
+    "min_docs": 1
+  },
+  {
+    "id": "farzan_bare",
+    "question": "Farzan dalaie",
+    "expect_route_contains": "person",
+    "min_docs": 1
+  },
+  {
+    "id": "detekt_token",
+    "question": "DETEKT",
+    "min_docs": 1
+  },
+  {
+    "id": "mobile_ownership",
+    "question": "who owns mobile player",
+    "expect_route_contains": "team",
+    "min_docs": 1
+  },
+  {
+    "id": "payment_ownership",
+    "question": "who owns payment",
+    "expect_route_contains": "team",
+    "min_docs": 1
+  }
+]

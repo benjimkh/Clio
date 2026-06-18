@@ -1,0 +1,29 @@
+# Filmnet/Frontend/ vault topics — web & admin repos + curated guides.
+# Regenerate: ./run.sh frontend-vault-docs
+
+topics:
+  - id: root
+    title: Frontend hub
+  - id: architecture
+    title: Architecture & client surfaces
+  - id: consumer-web
+    title: Consumer web (filmnet.ir)
+    repos:
+      - scrat/camila
+  - id: tv-web
+    title: TV web (tv.filmnet.ir)
+    repos:
+      - scrat/carla
+  - id: admin
+    title: Admin & internal tools
+    repos:
+      - filmnet-v2/filmnet-admin-panel
+  - id: marketing
+    title: Marketing & landing
+    repos:
+      - filmnet-v2/custom-landing
+  - id: mobile-web
+    title: Mobile web / hybrid shells
+    repos:
+      - scrat/anil
+      - neptune/anouk
