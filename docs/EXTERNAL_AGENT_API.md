@@ -25,7 +25,14 @@ Hybrid ranker: tier-1 keyword scan of vault paths/bodies, merged with **graphify
 
 ```
 GET /api/vault/search?q=deeplink+live&limit=10&agent=filmnet-intake
+GET /api/vault/search?q=…&graphify=0          # keyword only (fast lane scans)
+GET /api/vault/search?q=…&graphify=1&graphify_budget=400   # hybrid ranker
 ```
+
+| Param | Values | Default |
+|-------|--------|---------|
+| `graphify` | `0` keyword only · `1` hybrid · omit = `CLIO_VAULT_SEARCH_GRAPHIFY` env | env (`1`) |
+| `graphify_budget` | graphify CLI token budget (e.g. `400` for intake gap queries) | `800` in hybrid ranker |
 
 Optional identity (for Clio access log):
 

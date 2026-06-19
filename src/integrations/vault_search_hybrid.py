@@ -96,10 +96,16 @@ def augment_with_graphify(
     team: str | None = None,
     topic: str | None = None,
     limit: int = 50,
+    graphify: bool | None = None,
+    budget: int | None = None,
 ) -> dict[str, Any]:
     """Blend keyword hits with graphify-ranked documents when the graph exists."""
     q = (query or "").strip()
-    if not q or not graphify_search_enabled():
+    if not q:
+        return keyword_payload
+    if graphify is False:
+        return keyword_payload
+    if graphify is None and not graphify_search_enabled():
         return keyword_payload
     try:
         from src.integrations.graphify_bridge import is_available as graphify_is_available
@@ -110,7 +116,7 @@ def augment_with_graphify(
 
     from src.integrations.query_ranker import collect_and_rank
 
-    ranked = collect_and_rank(q, budget=800)
+    ranked = collect_and_rank(q, budget=budget or 800)
     if not ranked or not ranked.get("documents"):
         return keyword_payload
 

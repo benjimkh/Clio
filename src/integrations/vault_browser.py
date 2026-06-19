@@ -489,6 +489,8 @@ def vault_search(
     topic: str | None = None,
     include_body: bool = True,
     limit: int = 50,
+    graphify: bool | None = None,
+    graphify_budget: int | None = None,
 ) -> dict[str, Any]:
     q = (query or "").strip().lower()
     team_f = (team or "").strip()
@@ -566,6 +568,8 @@ def vault_search(
             team=team_f or None,
             topic=topic_f or None,
             limit=limit,
+            graphify=graphify,
+            budget=graphify_budget,
         )
     except Exception:
         return payload
