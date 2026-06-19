@@ -49,6 +49,14 @@ class VaultSearchHybridTests(unittest.TestCase):
         with patch.dict("os.environ", {}, clear=False):
             self.assertTrue(graphify_search_enabled())
 
+    def test_explicit_graphify_false_skips_even_when_env_on(self) -> None:
+        base = {"query": "player", "count": 1, "results": [{"vault_path": "a.md", "score": 5}]}
+        with patch.dict("os.environ", {"CLIO_VAULT_SEARCH_GRAPHIFY": "1"}):
+            with patch("src.integrations.query_ranker.collect_and_rank") as mock_rank:
+                out = augment_with_graphify(base, "player", limit=10, graphify=False)
+        self.assertEqual(out, base)
+        mock_rank.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

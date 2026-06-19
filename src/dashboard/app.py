@@ -316,6 +316,18 @@ def _agent_from_request(request: Request, agent: str | None) -> str:
     return resolve_external_agent(query_agent=agent, header_agent=header)
 
 
+def _parse_graphify_param(value: str | None) -> bool | None:
+    """None = follow CLIO_VAULT_SEARCH_GRAPHIFY env; False/True = per-request override."""
+    if value is None:
+        return None
+    token = value.strip().lower()
+    if token in ("0", "false", "no", "off"):
+        return False
+    if token in ("1", "true", "yes", "on"):
+        return True
+    return None
+
+
 @app.get("/api/vault/search")
 def api_vault_search(
     request: Request,
@@ -324,10 +336,21 @@ def api_vault_search(
     topic: str | None = None,
     limit: int = 50,
     agent: str | None = None,
+    graphify: str | None = None,
+    graphify_budget: int | None = None,
 ) -> dict[str, Any]:
     agent_id = _agent_from_request(request, agent)
+    graphify_flag = _parse_graphify_param(graphify)
+    budget = graphify_budget if (graphify_budget or 0) > 0 else None
     try:
-        result = vault_search(q, team=team, topic=topic, limit=limit)
+        result = vault_search(
+            q,
+            team=team,
+            topic=topic,
+            limit=limit,
+            graphify=graphify_flag,
+            graphify_budget=budget,
+        )
     except Exception as exc:
         log_external_access(
             agent=agent_id,
